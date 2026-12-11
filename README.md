@@ -25,6 +25,9 @@ D. Abra /admin/clicks?key=SUA_CHAVE e confira os últimos 200 registros. Chave i
 E. /health deve retornar {"ok":true}.
 Execute npm test para validar as funções.
 
+## Lista de domínios de exemplo (teste local)
+Para testes unitários com dados fictícios, a validação aceita adicionalmente os hosts exatos example.com, example.org e example.net quando NODE_ENV=test e TEST_ALLOWED_HOSTS contém os hosts escolhidos. Essa exceção não funciona em ambientes Railway. O teste automatizado verifica a construção da URL sem enviar tráfego a esses domínios. Para testes HTTP completos, mantenha /debug. A regra de produção permanece inalterada.
+
 ## Regras e limitações
 Cookies _fbc e _fbp por 90 dias, SameSite=Lax e Secure em HTTPS. Storage do navegador protegido com try/catch. Um fbc com fbclid diferente nunca é reutilizado. Parâmetros repetidos são mantidos, parâmetros fixos do destino têm prioridade, exceto fbc, fbp e click_id, que são reservados. IPv4 tem último octeto zerado, IPv6 é reduzido a /48. Validação do destino aceita somente HTTPS com hostname terminando em .bet.br, sem credenciais; isso não comprova autorização vigente. Destino inválido usa /debug. CSS --accent configura a cor.
 
