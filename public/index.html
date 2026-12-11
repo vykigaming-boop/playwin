@@ -1,15 +1,35 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{BRAND_NAME}} | Continuar</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f20d20">
+<title>{{BRAND_NAME}} | Continuar</title>
 <style>
-:root{color-scheme:dark;--accent:#f4cb62;--bg:#13151a;--text:#f7f7fa;--muted:#b6bac5}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
-header{padding:28px 24px;text-align:center;font-weight:750;font-size:1.35rem;overflow-wrap:anywhere}
-main{flex:1;display:grid;place-items:center;padding:24px}.panel{width:min(100%,480px);text-align:center;padding:36px 0}
-h1{font-size:clamp(2rem,7vw,3rem);line-height:1.12;margin:0 0 16px}p{color:var(--muted);line-height:1.6;margin:0 0 24px}
-.button{display:block;padding:17px 24px;border-radius:12px;background:var(--accent);color:#151515;font-weight:800;text-decoration:none}
-.button:focus-visible{outline:3px solid white;outline-offset:4px}.notice{margin:20px 0 0;font-size:.8rem}
-footer{background:#000;min-height:10vh;min-height:10dvh;padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:12px}
-footer strong{border:2px solid #fff;border-radius:50%;min-width:46px;height:46px;display:grid;place-items:center}footer span{max-width:520px;font-size:.88rem;line-height:1.45}
-</style><script src="/public/tracking.js" defer></script></head>
-<body><header>{{BRAND_NAME}}</header><main><section class="panel"><h1>Continuar para o destino</h1><p>{{DESTINATION_TEXT}}</p><a id="continue" class="button" href="{{GO_URL}}">Continuar</a><p class="notice">Projeto de estudo de rastreamento: esta página usa identificadores de clique e cookies para diagnóstico. Use apenas dados fictícios.</p></section></main><footer><strong>18+</strong><span>Ministério da Fazenda adverte: Apostar pode causar dependência</span></footer></body></html>
+:root{color-scheme:dark;--accent:#f20d20;--accent-light:#ff5261;--accent-dark:#c60016;--text:#fff;--muted:#e1bfc2}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--text);background:radial-gradient(ellipse at 52% 55%,#660b14 0%,#35090d 40%,#180708 76%,#100607 100%);font-family:Arial,Helvetica,sans-serif}
+header{padding:24px 20px 0;text-align:center;font-size:14px;letter-spacing:.08em;font-weight:800;overflow-wrap:anywhere;color:var(--muted)}
+main{flex:1;display:grid;place-items:center;padding:24px 20px}.panel{width:min(100%,340px);text-align:center}
+.emblem{display:grid;place-items:center;width:70px;height:70px;margin:0 auto 26px;border-radius:50%;background:linear-gradient(140deg,var(--accent-light),var(--accent-dark));border:2px solid #ff707c;box-shadow:0 0 32px #ff173c50}
+.emblem svg{width:32px;height:32px;fill:none;stroke:#210509;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.035em;font-weight:900;font-style:italic;text-transform:uppercase;margin:0 0 16px}
+h1 span{display:block;color:var(--accent-light)}p{font-size:14px;line-height:1.5;margin:0 auto 22px;color:var(--muted);max-width:310px}
+.button{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,280px);min-height:50px;margin:auto;padding:13px 16px;border-radius:9px;background:linear-gradient(105deg,var(--accent-light),var(--accent-dark));border:1px solid #ff6a76;color:#170407;font-size:15px;font-weight:900;font-style:italic;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 25px #f20d2055}
+.button:hover{filter:brightness(1.12)}.button:focus-visible{outline:3px solid #fff;outline-offset:4px}.arrow{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#210509;color:#ff6471;font-style:normal}
+.notice{font-size:11px;line-height:1.5;margin:16px auto 0;max-width:290px}
+footer{width:100%;background:#000;min-height:10vh;min-height:10dvh;display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px}footer strong{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid white;font-size:14px}footer span{font-size:13px;line-height:1.4;max-width:500px}
+</style>
+<script src="/public/tracking.js" defer></script>
+</head>
+<body>
+<header>{{BRAND_NAME}}</header>
+<main><section class="panel">
+<div class="emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 16H26M17 7l9 9-9 9"/></svg></div>
+<h1>Continuar <span>para o destino</span></h1>
+<p>{{DESTINATION_TEXT}}</p>
+<a id="continue" class="button" href="{{GO_URL}}">Continuar <span class="arrow" aria-hidden="true">→</span></a>
+<p class="notice">Projeto de estudo de rastreamento: esta página usa identificadores de clique e cookies para diagnóstico. Use apenas dados fictícios.</p>
+</section></main>
+<footer><strong>18+</strong><span>Ministério da Fazenda adverte: Apostar pode causar dependência</span></footer>
+</body>
+</html>
